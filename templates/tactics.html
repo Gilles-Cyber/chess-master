@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tactiques - Chess Master</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>♟️ Chess Master</h1>
+        <p>Résolvez des puzzles tactiques</p>
+    </header>
+
+    <nav>
+        <a href="/">Accueil</a>
+        <a href="/play">Jouer</a>
+        <a href="/openings">Ouvertures</a>
+        <a href="/tactics" class="active">Tactiques</a>
+    </nav>
+
+    <main class="container">
+        <div class="hero">
+            <h2>🧩 Puzzles Tactiques</h2>
+            <p>Entraînez votre vision tactique avec ces exercices</p>
+        </div>
+
+        <div class="tactics-grid">
+            {% for tactic in tactics %}
+            <div class="tactic-card">
+                <div class="tactic-header">
+                    <h3>{{ tactic.name }}</h3>
+                    <span class="tactic-theme">{{ tactic.theme }}</span>
+                </div>
+                <div class="mini-board">
+                    <p>🔍 FEN: {{ tactic.fen[:30] }}...</p>
+                </div>
+                <p class="tactic-desc">{{ tactic.description }}</p>
+                <button class="btn" onclick="solvePuzzle('{{ loop.index0 }}')">
+                    🎯 Résoudre
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="puzzle-info" style="background: white; padding: 2rem; border-radius: 12px; margin-top: 3rem;">
+            <h3>📊 Thèmes Tactiques</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div class="theme-badge">⚔️ Mat</div>
+                <div class="theme-badge">🍴 Fourchette</div>
+                <div class="theme-badge">📌 Clouage</div>
+                <div class="theme-badge">🎁 Sacrifice</div>
+                <div class="theme-badge">💥 Découverte</div>
+                <div class="theme-badge">🎯 Enfilade</div>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .tactics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .tactic-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .tactic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .tactic-header h3 {
+            color: #667eea;
+            font-size: 1.3rem;
+        }
+        
+        .tactic-theme {
+            background: #764ba2;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .mini-board {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .tactic-desc {
+            color: #666;
+            margin: 1rem 0;
+            line-height: 1.6;
+        }
+        
+        .theme-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+
+    <script>
+        function solvePuzzle(id) {
+            alert('Mode résolution arrive bientôt ! 🎯\nPuzzle #' + id);
+        }
+    </script>
+</body>
+</html>

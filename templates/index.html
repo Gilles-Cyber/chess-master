@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>♟️ Chess Master - Devenez Expert</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>♟️ Chess Master</h1>
+        <p>Votre entraîneur personnel aux échecs</p>
+    </header>
+
+    <nav>
+        <a href="/" class="active">Accueil</a>
+        <a href="/play">Jouer</a>
+        <a href="/openings">Ouvertures</a>
+        <a href="/tactics">Tactiques</a>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Bienvenue dans votre académie d'échecs ! 🎯</h2>
+            <p>Maîtrisez les ouvertures, résolvez des puzzles tactiques et progressez rapidement.</p>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3>🎮 Parties jouées</h3>
+                <p class="stat-number">{{ stats.games_played }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>🏆 Victoires</h3>
+                <p class="stat-number">{{ stats.games_won }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>🧩 Tactiques résolues</h3>
+                <p class="stat-number">{{ stats.tactics_solved }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>⭐ Rating</h3>
+                <p class="stat-number">{{ stats.rating }}</p>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <h3>🤖 Bot d'Entraînement</h3>
+                <p>Affrontez un bot adapté à votre niveau avec plusieurs difficultés.</p>
+                <a href="/play" class="btn">Jouer maintenant</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>📚 Apprendre les Ouvertures</h3>
+                <p>Maîtrisez les 10 ouvertures essentielles avec explications détaillées.</p>
+                <a href="/openings" class="btn">Explorer</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>🧩 Puzzles Tactiques</h3>
+                <p>Résolvez des combinaisons : mats, fourchettes, clouages...</p>
+                <a href="/tactics" class="btn">Résoudre</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>♟️ Chess Master 2024 - Devenez un expert</p>
+    </footer>
+</body>
+</html>

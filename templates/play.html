@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jouer - Chess Master</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>♟️ Chess Master</h1>
+        <p>Affrontez le bot</p>
+    </header>
+
+    <nav>
+        <a href="/">Accueil</a>
+        <a href="/play" class="active">Jouer</a>
+        <a href="/openings">Ouvertures</a>
+        <a href="/tactics">Tactiques</a>
+    </nav>
+
+    <main class="container">
+        <div class="game-controls" style="text-align: center; margin: 2rem 0;">
+            <button class="btn" onclick="newGame()">🎮 Nouvelle Partie</button>
+            <select id="level" style="padding: 0.5rem; margin-left: 1rem; border-radius: 8px;">
+                <option value="easy">Facile (800)</option>
+                <option value="medium" selected>Moyen (1200)</option>
+                <option value="hard">Difficile (1600)</option>
+                <option value="expert">Expert (2000+)</option>
+            </select>
+        </div>
+
+        <div id="chessboard" class="chessboard"></div>
+
+        <div class="game-info" style="background: white; padding: 2rem; border-radius: 12px; margin-top: 2rem; text-align: center;">
+            <h3 id="status">Cliquez sur "Nouvelle Partie" pour commencer</h3>
+            <p id="turn" style="margin-top: 1rem; color: #666;"></p>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/chess.js') }}"></script>
+</body>
+</html>

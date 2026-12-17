@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ouvertures - Chess Master</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>♟️ Chess Master</h1>
+        <p>Maîtrisez les ouvertures</p>
+    </header>
+
+    <nav>
+        <a href="/">Accueil</a>
+        <a href="/play">Jouer</a>
+        <a href="/openings" class="active">Ouvertures</a>
+        <a href="/tactics">Tactiques</a>
+    </nav>
+
+    <main class="container">
+        <div class="hero">
+            <h2>📚 Les 10 Ouvertures Essentielles</h2>
+            <p>Apprenez les ouvertures les plus jouées par les grands maîtres</p>
+        </div>
+
+        <div class="openings-grid">
+            {% for key, opening in openings.items() %}
+            <div class="opening-card">
+                <h3>{{ opening.name }}</h3>
+                <p class="opening-desc">{{ opening.description }}</p>
+                <div class="opening-moves">
+                    <strong>Coups :</strong>
+                    {% for move in opening.moves[:5] %}
+                        <span class="move-tag">{{ loop.index }}. {{ move }}</span>
+                    {% endfor %}
+                </div>
+                <button class="btn" onclick="practiceOpening('{{ key }}')">
+                    🎯 Pratiquer
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <style>
+        .openings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .opening-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .opening-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .opening-card h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .opening-desc {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .opening-moves {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .move-tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            margin: 0.3rem;
+            font-size: 0.9rem;
+        }
+    </style>
+
+    <script>
+        function practiceOpening(key) {
+            alert('Mode entraînement arrive bientôt ! 🎯\nVous allez pouvoir pratiquer : ' + key);
+        }
+    </script>
+</body>
+</html>
